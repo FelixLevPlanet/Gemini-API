@@ -46,12 +46,22 @@ class ModelOutput(BaseModel):
         return self.candidates[self.chosen].text_delta or ""
 
     @property
+    def text_history(self) -> list[str]:
+        """Previous versions of the text that were replaced/deleted mid-generation."""
+        return self.candidates[self.chosen].text_history
+
+    @property
     def thoughts(self) -> str | None:
         return self.candidates[self.chosen].thoughts
 
     @property
     def thoughts_delta(self) -> str:
         return self.candidates[self.chosen].thoughts_delta or ""
+
+    @property
+    def thoughts_history(self) -> list[str]:
+        """Previous versions of the thoughts that were replaced/deleted mid-generation."""
+        return self.candidates[self.chosen].thoughts_history
 
     @property
     def images(self) -> list[Image]:

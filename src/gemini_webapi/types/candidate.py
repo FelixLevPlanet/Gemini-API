@@ -17,9 +17,14 @@ class Candidate(BaseModel):
     rcid: `str`
         Reply candidate ID to build the metadata
     text: `str`
-        Text output
+        Text output (latest version)
+    text_history: `list[str]`, optional
+        Previous versions of the text that were replaced or deleted mid-generation.
+        Consecutive pure appends are merged into a single version.
     thoughts: `str`, optional
-        Model's thought process, can be empty.
+        Model's thought process (latest version), can be empty.
+    thoughts_history: `list[str]`, optional
+        Previous versions of the thoughts that were replaced or deleted mid-generation.
     web_images: `list[WebImage]`, optional
         List of web images in reply, can be empty.
     generated_images: `list[GeneratedImage]`, optional
@@ -40,8 +45,10 @@ class Candidate(BaseModel):
     rcid: str
     text: str
     text_delta: str | None = None
+    text_history: list[str] = []
     thoughts: str | None = None
     thoughts_delta: str | None = None
+    thoughts_history: list[str] = []
     web_images: list[WebImage] = []
     generated_images: list[GeneratedImage] = []
     generated_videos: list[GeneratedVideo] = []
